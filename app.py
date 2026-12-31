@@ -1,7 +1,7 @@
 import os, sqlite3
 import pandas as pd
 import streamlit as st
-import ingest, reconcile
+import ingest, reconcile, stretch
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 st.set_page_config(page_title="SwiftShip: where the money goes", layout="wide")
@@ -69,5 +69,9 @@ if pick.selection.rows:
         elif table == "orders": col.dataframe(rows.T.astype(str), use_container_width=True)
         else: col.dataframe(rows, hide_index=True, use_container_width=True)
 
+    stretch.actions(db, oid)
+
 with st.expander("Quarantined records and reasons"):
     st.dataframe(q("SELECT source, reason, raw FROM quarantine"), hide_index=True)
+
+stretch.render(db)
