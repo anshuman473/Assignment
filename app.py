@@ -8,6 +8,8 @@ st.set_page_config(page_title="SwiftShip: where the money goes", layout="wide")
 
 @st.cache_resource
 def build():
+    if not os.path.exists("data/erp.csv"):
+        import generate_data  # creates the data folder and files
     ingest.main()
     reconcile.main()
 
